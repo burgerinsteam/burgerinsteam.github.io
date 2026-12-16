@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnieranmeldung | DV BurgerinSteam</title>
+<meta name="description" content="Meldet eure Mannschaft für das Burger in Steam Softdarts-Turnier an.">
+<style>
+:root{color-scheme:dark;--gold:#edc56d;--muted:#c5cbd3;--line:#343840;--red:#ff9292;--bg:#0d1117;--card:#171b22}
+*{box-sizing:border-box}body{margin:0;color:#f5f3ee;background:radial-gradient(ellipse at 85% 0,#3a211b,transparent 35%),var(--bg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--gold)}.wrap{max-width:850px;margin:auto;padding:20px 16px 55px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0 18px}header a{text-decoration:none}h1{font-size:clamp(28px,6vw,42px);line-height:1.15;color:var(--gold);margin:22px 0 8px}h2{font-size:23px;margin:6px 0 14px}h3{margin:20px 0 9px}.muted{color:var(--muted)}.steps{display:flex;gap:8px;margin:18px 0 22px}.step{flex:1;background:#20252d;border-radius:12px;padding:10px;text-align:center;color:#c0c6d0;font-size:14px}.step.active{background:#564421;color:#fff4d8;font-weight:750}.panel{padding:clamp(17px,4vw,30px);border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 12px 35px #0004}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{min-width:0;margin-bottom:16px}.field label{display:block;font-weight:700;margin-bottom:5px}.field input{width:100%;font:inherit;border:1px solid #6b717b;border-radius:10px;background:#0c1016;color:#fff;min-height:46px;padding:10px 12px}.field input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #f4d18c;outline-offset:3px}.field input[aria-invalid=true]{border-color:#ff9292}.hint{font-size:14px;color:#c6cbd3}.error{display:block;font-size:14px;color:#ffc2c2;min-height:1.1em;margin-top:3px}.player{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.player h3{margin:0 0 10px}.player .field{margin-bottom:4px}.check{display:flex;gap:10px;align-items:flex-start;margin:22px 0}.check input{width:22px;height:22px;accent-color:var(--gold);flex-shrink:0}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:20px}.btn{min-height:48px;padding:12px 20px;font:inherit;font-weight:800;border-radius:11px;cursor:pointer;border:1px solid #888}.btn-primary{background:var(--gold);color:#171208;border-color:var(--gold)}.btn-secondary{background:#272c35;color:#fff}.btn:disabled{opacity:.55;cursor:not-allowed}.note{border-left:4px solid var(--gold);padding:10px 14px;background:#2c261a;color:#fff4d8;border-radius:5px;margin:14px 0}.pay{border:1px solid #a87c36;border-radius:16px;background:linear-gradient(135deg,#382717,#201e20);padding:18px;margin:18px 0}.pay h3{margin:0 0 12px}.pay-row{margin:10px 0}.copyline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.copyline strong{overflow-wrap:anywhere;letter-spacing:.02em}.copyline button{padding:6px 12px;border-radius:8px;background:#353a43;border:1px solid #969ba3;color:#fff;cursor:pointer}.summary{width:100%;border-collapse:collapse}.summary th,.summary td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.summary th{width:38%;color:#e4e6eb}.status{border-radius:12px;padding:12px 14px;margin:16px 0;background:#412326;color:#ffe4e4}.status[hidden],section[hidden]{display:none}.hp{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;left:-10000px!important;overflow:hidden!important;pointer-events:none!important}.success{border:1px solid #6d915c;background:#183020;padding:18px;border-radius:14px}footer{margin-top:24px;color:var(--muted);font-size:13px}@media(max-width:600px){.grid{grid-template-columns:1fr;gap:0}.steps{font-size:12px}.actions{flex-direction:column-reverse}.actions .btn{width:100%}.summary th{width:42%}}
+</style>
+</head>
+<body><div class="wrap">
+<header><strong>DV BurgerinSteam</strong><a href="index.html">← Zur Startseite</a></header>
+<h1>Turnieranmeldung</h1><p class="muted" id="event-info"></p>
+<div class="steps" aria-label="Anmeldeschritte"><div class="step active" id="s1">1 · Angaben</div><div class="step" id="s2">2 · Zahlung</div><div class="step" id="s3">3 · Bestätigung</div></div>
+<main>
+<section id="form-step" class="panel" aria-labelledby="form-title"><h2 id="form-title">Eure Mannschaft anmelden</h2><p class="muted">Pflichtfelder sind mit * gekennzeichnet.</p>
+<form id="signup" novalidate>
+<div class="grid"><div class="field"><label for="team">Mannschaftsname *</label><input id="team" name="team" maxlength="50" minlength="2" autocomplete="organization" required aria-describedby="team-error"><span class="error" id="team-error"></span></div>
+<div class="field"><label for="phone">Telefonnummer *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-error"><span class="error" id="phone-error"></span></div></div>
+<div class="field"><label for="email">E-Mail-Adresse *</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="error" id="email-error"></span></div>
+<div class="hp" aria-hidden="true"><label for="website">Webseite (bitte leer lassen)</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<div id="players"></div>
+<div class="note">Ändert sich ein Spieler, schickt bitte eine E-Mail an <a href="mailto:burgerinsteam@gmail.com">burgerinsteam@gmail.com</a>.</div>
+<div class="check"><input type="checkbox" id="consent" required aria-describedby="consent-error"><label for="consent">Ich bin einverstanden, dass meine Angaben zur Turnierorganisation gespeichert und verwendet werden. *</label></div><div class="error" id="consent-error"></div>
+<div class="actions"><span></span><button class="btn btn-primary" type="submit">Weiter →</button></div></form></section>
+<section id="payment-step" class="panel" aria-labelledby="payment-title" hidden><h2 id="payment-title">Angaben prüfen & Zahlungshinweis</h2><table class="summary"><tbody id="summary"></tbody></table>
+<div class="pay"><h3>Wichtig: Ihr seid erst nach Einzahlung des Startgelds fix angemeldet!</h3>
+<div class="pay-row"><span>Betrag:</span> <strong id="sum-fee"></strong></div><div class="pay-row"><span>Kontoinhaber:</span> <strong id="sum-holder"></strong></div>
+<div class="pay-row"><div>IBAN:</div><div class="copyline"><strong id="sum-iban"></strong><button type="button" id="copy-iban">Kopieren</button></div></div>
+<div class="pay-row"><div>Verwendungszweck:</div><div class="copyline"><strong id="sum-purpose"></strong><button type="button" id="copy-purpose">Kopieren</button></div></div>
+</div><div class="status" id="submit-error" role="alert" hidden></div><div class="actions"><button class="btn btn-secondary" type="button" id="back">← Zurück</button><button class="btn btn-primary" type="button" id="finish">Abschließen</button></div></section>
+<section id="done-step" class="panel" aria-labelledby="done-title" hidden><div class="success"><h2 id="done-title">Anmeldung eingegangen!</h2><p id="done-text"></p></div><div class="pay"><h3>Zahlungsdaten</h3><table class="summary"><tbody id="done-pay"></tbody></table></div><a href="index.html" class="btn btn-secondary">Zur Startseite</a></section>
+</main><footer>DV BurgerinSteam · <a href="mailto:burgerinsteam@gmail.com">burgerinsteam@gmail.com</a></footer>
+</div>
+<script>
+'use strict';
+// ===== KONFIGURATION: HIER ÄNDERN (vor Veröffentlichung!) =====
+const TURNIER = Object.freeze({
+  NAME: '1. Burger in Steam Softdarts-Turnier',
+  DATUM: '03.04.2027',
+  UHRZEIT: '09:00 Uhr',
+  ORT: 'Kulturzentrum Kremsmünster',
+  STARTGELD_EUR: 60,
+  KONTOINHABER: 'Burger in Steam',
+  IBAN: 'AT203473800000045591', // IBAN durch Prüfzifferkontrolle geprüft; Kontoinhaber nicht verifiziert.
+  ORGANISATION_EMAIL: 'burgerinsteam@gmail.com'
+});
+const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzkDLRhHwNBOIQw4uLT0X_g91PRiw_TjSrysfOqnJ8ZGRAG9Eeb_BdfNf7AWU_nfrZwzw/exec'; // Bereitgestellte Web-App.
+// ==========================================================
+const $ = id => document.getElementById(id);
+const clean = v => String(v ?? '').trim();
+const emailOK = v => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(v) && v.length <= 254;
+const phoneOK = v => /^[0-9\s+\/\-()]+$/.test(v) && (v.match(/\d/g)||[]).length >= 6;
+const ibanClean = v => clean(v).replace(/\s/g,'').toUpperCase();
+function ibanOK(value){const x=ibanClean(value);if(!/^AT\d{18}$/.test(x))return false;const moved=x.slice(4)+x.slice(0,4);let r=0;for(const c of moved){const s=/\d/.test(c)?c:String(c.charCodeAt(0)-55);for(const d of s)r=(r*10+Number(d))%97;}return r===1;}
+const ibanDisplay = value => ibanClean(value).replace(/(.{4})/g,'$1 ').trim();
+function configurationOK(){return ibanOK(TURNIER.IBAN) && /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(clean(WEB_APP_URL));}
+$('event-info').textContent = `${TURNIER.NAME} · ${TURNIER.DATUM} · ${TURNIER.UHRZEIT} · ${TURNIER.ORT}`;
+for(let i=1;i<=4;i++){
+ const div=document.createElement('div');div.className='player';div.innerHTML=`<h3>Spieler ${i}</h3><div class="grid"><div class="field"><label for="player${i}">Name Spieler ${i} *</label><input id="player${i}" required aria-describedby="player${i}-error"><span class="error" id="player${i}-error"></span></div><div class="field"><label for="number${i}">Spielernummer ${i} (optional)</label><input id="number${i}" placeholder="falls vorhanden" aria-describedby="number${i}-error"><span class="error" id="number${i}-error"></span></div></div>`;
+ $('players').appendChild(div);
+}
+function showError(id,text){const inp=$(id);if(inp) inp.setAttribute('aria-invalid',text?'true':'false');$(id+'-error').textContent=text;}
+function dataFromForm(){return {team:clean($('team').value),phone:clean($('phone').value),email:clean($('email').value),players:Array.from({length:4},(_,i)=>({name:clean($(`player${i+1}`).value),number:clean($(`number${i+1}`).value)})),consent:$('consent').checked,website:clean($('website').value)};}
+function validate(d){let valid=true;const field=(id,bad,msg)=>{showError(id,bad?msg:'');if(bad)valid=false;};field('team',d.team.length<2||d.team.length>50,'Bitte einen Mannschaftsnamen mit 2 bis 50 Zeichen eingeben.');field('phone',!phoneOK(d.phone),'Bitte eine Telefonnummer mit mindestens 6 Ziffern eingeben (erlaubt: + / - ( ) Leerzeichen).');field('email',!emailOK(d.email),'Bitte eine gültige E-Mail-Adresse eingeben.');d.players.forEach((p,i)=>{field(`player${i+1}`,!p.name||p.name.length>100,'Bitte einen Spielernamen eingeben (max. 100 Zeichen).');field(`number${i+1}`,p.number.length>50,'Die Spielernummer darf maximal 50 Zeichen haben.');});$('consent-error').textContent=d.consent?'':'Bitte der Speicherung und Verwendung der Daten zustimmen.';if(!d.consent)valid=false;return valid;}
+function step(which){['form-step','payment-step','done-step'].forEach((id,i)=>{$(id).hidden=i!==which; $(`s${i+1}`).classList.toggle('active',i===which);});window.scrollTo({top:0,behavior:'instant'});}
+function row(label,value){const tr=document.createElement('tr');const th=document.createElement('th');th.scope='row';th.textContent=label;const td=document.createElement('td');td.textContent=value||'–';tr.append(th,td);return tr;}
+let pending=null,submitting=false;
+$('signup').addEventListener('submit',e=>{e.preventDefault();const d=dataFromForm(); // Honeypot bei Bots still verwerfen, keinerlei Absenden.
+ if(d.website){return;}
+ if(!validate(d)){const bad=document.querySelector('[aria-invalid="true"]');if(bad)bad.focus();else $('consent').focus();return;}
+ pending=d;$('summary').replaceChildren(row('Mannschaft',d.team),row('Telefon',d.phone),row('E-Mail',d.email),...d.players.map((p,i)=>row(`Spieler ${i+1}`,p.name+' · Nr.: '+(p.number||'–'))));
+ $('sum-fee').textContent=TURNIER.STARTGELD_EUR.toLocaleString('de-AT',{style:'currency',currency:'EUR'});$('sum-holder').textContent=TURNIER.KONTOINHABER;$('sum-iban').textContent=ibanOK(TURNIER.IBAN)?ibanDisplay(TURNIER.IBAN):'Noch nicht hinterlegt';$('sum-purpose').textContent=d.team;$('submit-error').hidden=true;step(1);
+});
+async function copy(value,button){try{await navigator.clipboard.writeText(value);button.textContent='Kopiert!';setTimeout(()=>button.textContent='Kopieren',1800);}catch{const box=document.createElement('textarea');box.value=value;document.body.appendChild(box);box.select();document.execCommand('copy');box.remove();button.textContent='Kopiert!';setTimeout(()=>button.textContent='Kopieren',1800);}}
+$('copy-iban').addEventListener('click',()=>copy(ibanClean(TURNIER.IBAN),$('copy-iban')));
+$('copy-purpose').addEventListener('click',()=>copy(pending?.team||'',$('copy-purpose')));
+$('back').addEventListener('click',()=>step(0));
+$('finish').addEventListener('click',async()=>{
+ if(submitting||!pending)return;
+ const error=$('submit-error');error.hidden=true;
+ if(!configurationOK()){error.textContent='Die Anmeldung ist noch nicht freigeschaltet: Die echte IBAN und die Apps-Script-Web-App-URL müssen zuerst hinterlegt werden. Falls es weiterhin nicht klappt: burgerinsteam@gmail.com';error.hidden=false;return;}
+ submitting=true;const btn=$('finish');btn.disabled=true;btn.textContent='Anmeldung wird gesendet …';
+ try{
+ const result=await fetch(WEB_APP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(pending)});
+ if(!result.ok)throw Error('HTTP '+result.status);
+ const payload=await result.json();if(!payload||payload.ok!==true)throw Error(payload?.error||'Anmeldung nicht bestätigt.');
+ $('done-text').textContent=`Danke, ${pending.team}! Eure Anmeldung ist eingegangen. Eine Bestätigung wurde an ${pending.email} geschickt. Bitte überweist das Startgeld – erst dann seid ihr fix dabei.`;
+ $('done-pay').replaceChildren(row('Betrag',TURNIER.STARTGELD_EUR.toLocaleString('de-AT',{style:'currency',currency:'EUR'})),row('Kontoinhaber',TURNIER.KONTOINHABER),row('IBAN',ibanDisplay(TURNIER.IBAN)),row('Verwendungszweck',pending.team));
+ step(2);
+ }catch(err){console.error('Übermittlung:',err);error.textContent='Die Anmeldung konnte nicht eindeutig bestätigt werden. Bitte prüft zuerst euer E-Mail-Postfach, bevor ihr erneut absendet. Falls es weiterhin nicht klappt: burgerinsteam@gmail.com';error.hidden=false;}
+ finally{submitting=false;btn.disabled=false;btn.textContent='Abschließen';}
+});
+</script></body></html>
